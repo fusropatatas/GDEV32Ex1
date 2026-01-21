@@ -22,8 +22,10 @@
 #define WINDOW_TITLE  "Hello Transform (use WASD and arrow keys)"
 GLFWwindow *pWindow;
 
+
+
 // define a vertex array to hold our vertices
-float vertices[] =
+float chest[] =
 {
     -2.000000f, 0.039378f, 0.937500f,  1.00f, 1.00f, 1.00f,  0.615169f, 0.999927f,
     -2.000000f, 0.039378f, -0.937500f,  1.00f, 1.00f, 1.00f,  0.753441f, 0.999912f,
@@ -13209,9 +13211,13 @@ float vertices[] =
     -1.700387f, 3.864215f, 0.572180f,  1.00f, 1.00f, 1.00f,  0.136470f, 0.776238f,
 };
 
+
+const int NUM_MODELS = 2;
+std::vector<float> vertices[NUM_MODELS];
+
 // define OpenGL object IDs to represent the vertex array, shader program, and texture in the GPU
-GLuint vao;         // vertex array object (stores the render state for our vertex array)
-GLuint vbo;         // vertex buffer object (reserves GPU memory for our vertex array)
+GLuint vao[NUM_MODELS];         // vertex array object (stores the render state for our vertex array)
+GLuint vbo[NUM_MODELS];         // vertex buffer object (reserves GPU memory for our vertex array)
 GLuint shader;      // combined vertex and fragment shader
 GLuint texture;     // texture object
 
@@ -13222,30 +13228,67 @@ float  rotation     = 0.0f;
 float  scaling      = 1.0f;
 double previousTime = 0.0;
 
+void load_model(const char* filename, std::vector<float>& vertices)
+{
+    // function to load object data from a file (implementation omitted for brevity)
+    std::ifstream file(filename);
+    if (!file.is_open())
+    {
+        std::cerr << "Failed to open file: " << filename << std::endl;
+    }
+
+    float pos[3], color[3], tex[2];
+
+    while(
+        file >> pos[0] >> pos[1] >> pos[2] >> 
+        color[0] >> color[1] >> color[2] >> 
+        tex[0] >> tex[1]
+    ) {
+        vertices.push_back(pos[0]);
+        vertices.push_back(pos[1]);
+        vertices.push_back(pos[2]);
+        vertices.push_back(color[0]);
+        vertices.push_back(color[1]);
+        vertices.push_back(color[2]);
+        vertices.push_back(tex[0]);
+        vertices.push_back(tex[1]);
+    }
+}
+
 // called by the main function to do initial setup, such as uploading vertex
 // arrays, shader programs, etc.; returns true if successful, false otherwise
 bool setup()
 {
+    // function to load object data from a file (implementation omitted for brevity)
+    load_model("coin.txt", vertices[0]);
+    load_model("chest.txt", vertices[1]);
+
+
     // upload the model to the GPU (explanations omitted for brevity)
-    glGenVertexArrays(1, &vao);
-    glGenBuffers(1, &vbo);
-    glBindVertexArray(vao);
-    glBindBuffer(GL_ARRAY_BUFFER, vbo);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+    for (int i = 0; i < NUM_MODELS; i++) {
 
-    // on the VAO, register the current VBO with the following vertex attribute layout:
-    // - the stride length of the vertex array is 8 floats (8 * sizeof(float))
-    // - layout location 0 (position) is 3 floats and starts at the first float of the vertex array (offset 0)
-    // - layout location 1 (color) is also 3 floats but starts at the fourth float (offset 3 * sizeof(float))
-    // - layout location 2 (texcoord) is 2 floats and starts at the seventh float (offset 6 * sizeof(float))
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*) 0);
-    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*) (3 * sizeof(float)));
-    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*) (6 * sizeof(float)));
+        glGenVertexArrays(1, &vao[i]);
+        glGenBuffers(1, &vbo[i]);
+        glBindVertexArray(vao[i]);
+        glBindBuffer(GL_ARRAY_BUFFER, vbo[i]);
+        glBufferData(GL_ARRAY_BUFFER, vertices[i].size() * sizeof(float), vertices[i].data(), GL_STATIC_DRAW);
 
-    // enable the layout locations so they can be used by the vertex shader
-    glEnableVertexAttribArray(0);
-    glEnableVertexAttribArray(1);
-    glEnableVertexAttribArray(2);
+        // on the VAO, register the current VBO with the following vertex attribute layout:
+        // - the stride length of the vertex array is 8 floats (8 * sizeof(float))
+        // - layout location 0 (position) is 3 floats and starts at the first float of the vertex array (offset 0)
+        // - layout location 1 (color) is also 3 floats but starts at the fourth float (offset 3 * sizeof(float))
+        // - layout location 2 (texcoord) is 2 floats and starts at the seventh float (offset 6 * sizeof(float))
+        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*) 0);
+        glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*) (3 * sizeof(float)));
+        glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*) (6 * sizeof(float)));
+
+        // enable the layout locations so they can be used by the vertex shader
+        glEnableVertexAttribArray(0);
+        glEnableVertexAttribArray(1);
+        glEnableVertexAttribArray(2);
+    }
+
+    
 
     // load our shader program
     shader = gdevLoadShader("demo4.vs", "demo4.fs");
@@ -13337,8 +13380,11 @@ void render()
     glBindTexture(GL_TEXTURE_2D, texture);
 
     // ... then draw our triangles
-    glBindVertexArray(vao);
-    glDrawArrays(GL_TRIANGLES, 0, sizeof(vertices) / (8 * sizeof(float)));
+    glBindVertexArray(vao[0]);
+    glDrawArrays(GL_TRIANGLES, 0, vertices[0].size() / (8));
+    // ... then draw our triangles
+    glBindVertexArray(vao[1]);
+    glDrawArrays(GL_TRIANGLES, 0, vertices[1].size() / (8));
 }
 
 /*****************************************************************************/
