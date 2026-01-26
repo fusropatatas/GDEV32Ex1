@@ -13219,7 +13219,7 @@ std::vector<float> vertices[NUM_MODELS];
 GLuint vao[NUM_MODELS];         // vertex array object (stores the render state for our vertex array)
 GLuint vbo[NUM_MODELS];         // vertex buffer object (reserves GPU memory for our vertex array)
 GLuint shader;      // combined vertex and fragment shader
-GLuint texture;     // texture object
+GLuint texture[NUM_MODELS];     // texture object
 
 // variables controlling the object's position, rotation, and scaling
 float  x            = 0.0f;
@@ -13296,9 +13296,13 @@ bool setup()
         return false;
 
     // load our texture
-    texture = gdevLoadTexture("wood_texture.jpg", GL_REPEAT, true, true); // https://www.hiclipart.com/free-transparent-background-png-clipart-labui
-    if (! texture)
-        return false;
+    texture[0] = gdevLoadTexture("BakedTexture.png", GL_REPEAT, true, true); 
+    texture[1] = gdevLoadTexture("wood_texture.jpg", GL_REPEAT, true, true); // https://www.hiclipart.com/free-transparent-background-png-clipart-labui
+    for (GLuint t: texture) {
+        if (! t)
+            return false;
+    }
+    
 
     glEnable(GL_DEPTH_TEST);
     glDepthFunc(GL_LESS);
@@ -13377,11 +13381,16 @@ void render()
 
     // ... set the active texture...
     glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, texture);
+    glBindTexture(GL_TEXTURE_2D, texture[0]);
 
     // ... then draw our triangles
     glBindVertexArray(vao[0]);
     glDrawArrays(GL_TRIANGLES, 0, vertices[0].size() / (8));
+
+    // ... set the active texture...
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, texture[1]);
+
     // ... then draw our triangles
     glBindVertexArray(vao[1]);
     glDrawArrays(GL_TRIANGLES, 0, vertices[1].size() / (8));

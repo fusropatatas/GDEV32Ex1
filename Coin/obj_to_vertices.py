@@ -60,7 +60,7 @@ with open(obj_file, "r") as f:
                     ))
 
 
-with open("chest.txt", "w") as obj:
+with open("coin.txt", "w") as obj:
     # obj.write(str(len(vertices)) + "\n")
     for v in vertices:
         obj.write(
