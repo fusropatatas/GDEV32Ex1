@@ -13211,8 +13211,76 @@ float chest[] =
     -1.700387f, 3.864215f, 0.572180f,  1.00f, 1.00f, 1.00f,  0.136470f, 0.776238f,
 };
 
+// Cube faces - 6 sprites forming a 60x30x37.5 unit cube (15x as big as chest ~4x2x2.5)
+// Positioned to contain the existing objects inside
+// Front face (positive Z)
+float cube_front[] =
+{
+    -30.0f, -15.0f, 18.75f,  1.00f, 1.00f, 1.00f,  0.0f, 0.0f,
+    30.0f, -15.0f, 18.75f,  1.00f, 1.00f, 1.00f,  1.0f, 0.0f,
+    30.0f, 15.0f, 18.75f,  1.00f, 1.00f, 1.00f,  1.0f, 1.0f,
+    -30.0f, -15.0f, 18.75f,  1.00f, 1.00f, 1.00f,  0.0f, 0.0f,
+    30.0f, 15.0f, 18.75f,  1.00f, 1.00f, 1.00f,  1.0f, 1.0f,
+    -30.0f, 15.0f, 18.75f,  1.00f, 1.00f, 1.00f,  0.0f, 1.0f,
+};
 
-const int NUM_MODELS = 2;
+// Back face (negative Z)
+float cube_back[] =
+{
+    30.0f, -15.0f, -18.75f,  1.00f, 1.00f, 1.00f,  0.0f, 0.0f,
+    -30.0f, -15.0f, -18.75f,  1.00f, 1.00f, 1.00f,  1.0f, 0.0f,
+    -30.0f, 15.0f, -18.75f,  1.00f, 1.00f, 1.00f,  1.0f, 1.0f,
+    30.0f, -15.0f, -18.75f,  1.00f, 1.00f, 1.00f,  0.0f, 0.0f,
+    -30.0f, 15.0f, -18.75f,  1.00f, 1.00f, 1.00f,  1.0f, 1.0f,
+    30.0f, 15.0f, -18.75f,  1.00f, 1.00f, 1.00f,  0.0f, 1.0f,
+};
+
+// Left face (negative X)
+float cube_left[] =
+{
+    -30.0f, -15.0f, -18.75f,  1.00f, 1.00f, 1.00f,  0.0f, 0.0f,
+    -30.0f, -15.0f, 18.75f,  1.00f, 1.00f, 1.00f,  1.0f, 0.0f,
+    -30.0f, 15.0f, 18.75f,  1.00f, 1.00f, 1.00f,  1.0f, 1.0f,
+    -30.0f, -15.0f, -18.75f,  1.00f, 1.00f, 1.00f,  0.0f, 0.0f,
+    -30.0f, 15.0f, 18.75f,  1.00f, 1.00f, 1.00f,  1.0f, 1.0f,
+    -30.0f, 15.0f, -18.75f,  1.00f, 1.00f, 1.00f,  0.0f, 1.0f,
+};
+
+// Right face (positive X)
+float cube_right[] =
+{
+    30.0f, -15.0f, 18.75f,  1.00f, 1.00f, 1.00f,  0.0f, 0.0f,
+    30.0f, -15.0f, -18.75f,  1.00f, 1.00f, 1.00f,  1.0f, 0.0f,
+    30.0f, 15.0f, -18.75f,  1.00f, 1.00f, 1.00f,  1.0f, 1.0f,
+    30.0f, -15.0f, 18.75f,  1.00f, 1.00f, 1.00f,  0.0f, 0.0f,
+    30.0f, 15.0f, -18.75f,  1.00f, 1.00f, 1.00f,  1.0f, 1.0f,
+    30.0f, 15.0f, 18.75f,  1.00f, 1.00f, 1.00f,  0.0f, 1.0f,
+};
+
+// Top face (positive Y)
+float cube_top[] =
+{
+    -30.0f, 15.0f, 18.75f,  1.00f, 1.00f, 1.00f,  0.0f, 0.0f,
+    30.0f, 15.0f, 18.75f,  1.00f, 1.00f, 1.00f,  1.0f, 0.0f,
+    30.0f, 15.0f, -18.75f,  1.00f, 1.00f, 1.00f,  1.0f, 1.0f,
+    -30.0f, 15.0f, 18.75f,  1.00f, 1.00f, 1.00f,  0.0f, 0.0f,
+    30.0f, 15.0f, -18.75f,  1.00f, 1.00f, 1.00f,  1.0f, 1.0f,
+    -30.0f, 15.0f, -18.75f,  1.00f, 1.00f, 1.00f,  0.0f, 1.0f,
+};
+
+// Bottom face (negative Y)
+float cube_bottom[] =
+{
+    -30.0f, -15.0f, -18.75f,  1.00f, 1.00f, 1.00f,  0.0f, 0.0f,
+    30.0f, -15.0f, -18.75f,  1.00f, 1.00f, 1.00f,  1.0f, 0.0f,
+    30.0f, -15.0f, 18.75f,  1.00f, 1.00f, 1.00f,  1.0f, 1.0f,
+    -30.0f, -15.0f, -18.75f,  1.00f, 1.00f, 1.00f,  0.0f, 0.0f,
+    30.0f, -15.0f, 18.75f,  1.00f, 1.00f, 1.00f,  1.0f, 1.0f,
+    -30.0f, -15.0f, 18.75f,  1.00f, 1.00f, 1.00f,  0.0f, 1.0f,
+};
+
+
+const int NUM_MODELS = 8;
 std::vector<float> vertices[NUM_MODELS];
 
 // define OpenGL object IDs to represent the vertex array, shader program, and texture in the GPU
@@ -13221,16 +13289,36 @@ GLuint vbo[NUM_MODELS];         // vertex buffer object (reserves GPU memory for
 GLuint shader;      // combined vertex and fragment shader
 GLuint texture[NUM_MODELS];     // texture object
 
-// variables controlling the object's position, rotation, and scaling
-float  x            = 0.0f;
-float  y            = 0.0f;
-float  rotation     = 0.0f;
-float  scaling      = 1.0f;
+// variables controlling the camera position and rotation
+float  x            = 0.0f;  // camera X position (left/right)
+float  y            = 0.0f;  // camera Y position (up/down)
+float  z            = 5.0f;  // camera Z position (forward/backward)
+float  yaw          = 0.0f;  // rotation around Y axis (left/right look)
+float  pitch        = 0.0f;  // rotation around X axis (up/down look)
 double previousTime = 0.0;
+
+// Animation points for coin
+glm::vec3 pathPointA = glm::vec3(-20.0f, -11.5f, -15.0f);
+glm::vec3 pathPointB = glm::vec3(20.0f, -11.5f, -15.0f);
+glm::vec3 pathPointC = glm::vec3(0.0f, -11.5f, 15.0f);
+
+// Animation points for chest
+glm::vec3 chestPathPointA = glm::vec3(-20.0f, -13.5f, -15.0f);
+glm::vec3 chestPathPointB = glm::vec3(20.0f, -13.5f, -15.0f);
+glm::vec3 chestPathPointC = glm::vec3(0.0f, -13.5f, 15.0f);
+
+float coinPathTime = 0.0f;
+int coinPathSegment = 1;
+float coinPathDuration = 4.0f;
+glm::vec3 coinPos = pathPointA;
+
+float chestPathTime = 0.0f;
+int chestPathSegment = 0;
+float chestPathDuration = 4.0f;
+glm::vec3 chestPos = chestPathPointA;
 
 void load_model(const char* filename, std::vector<float>& vertices)
 {
-    // function to load object data from a file (implementation omitted for brevity)
     std::ifstream file(filename);
     if (!file.is_open())
     {
@@ -13255,6 +13343,71 @@ void load_model(const char* filename, std::vector<float>& vertices)
     }
 }
 
+// Helper function to get position at a given time along the path
+glm::vec3 getCoinPositionOnPath(float pathTime, int pathSegment)
+{
+    float t = pathTime;
+    
+    glm::vec3 start, end;
+    
+    if (pathSegment == 0) {
+        start = pathPointA;
+        end = pathPointB;
+    } else if (pathSegment == 1) {
+        start = pathPointB;
+        end = pathPointC;
+    } else {
+        start = pathPointC;
+        end = pathPointA;
+    }
+    return glm::mix(start, end, t);
+}
+
+glm::vec3 getChestPositionOnPath(float pathTime, int pathSegment)
+{
+    float t = pathTime;
+    
+    glm::vec3 start, end;
+    
+    if (pathSegment == 0) {
+        start = pathPointA;
+        end = pathPointB;
+    } else if (pathSegment == 1) {
+        start = pathPointB;
+        end = pathPointC;
+    } else {
+        start = pathPointC;
+        end = pathPointA;
+    }
+    return glm::mix(start, end, t);
+}
+
+
+glm::vec3 getNextWaypoint(int pathSegment)
+{
+    if (pathSegment == 0) {
+        return pathPointB;
+    } else if (pathSegment == 1) {
+        return pathPointC;
+    } else {
+        return pathPointA;
+    }
+}
+
+glm::mat4 getLookAtRotation(glm::vec3 from, glm::vec3 to)
+{
+    glm::vec3 forward = glm::normalize(to - from);
+    glm::vec3 right = glm::normalize(glm::cross(forward, glm::vec3(0.0f, 1.0f, 0.0f)));
+    glm::vec3 up = glm::cross(right, forward);
+    
+    glm::mat4 rotation(1.0f);
+    rotation[0] = glm::vec4(right, 0.0f);
+    rotation[1] = glm::vec4(up, 0.0f);
+    rotation[2] = glm::vec4(-forward, 0.0f);
+    
+    return rotation;
+}
+
 // called by the main function to do initial setup, such as uploading vertex
 // arrays, shader programs, etc.; returns true if successful, false otherwise
 bool setup()
@@ -13262,6 +13415,14 @@ bool setup()
     // function to load object data from a file (implementation omitted for brevity)
     load_model("coin.txt", vertices[0]);
     load_model("chest.txt", vertices[1]);
+    
+    // Load cube face vertices from static arrays
+    vertices[2].assign(cube_front, cube_front + sizeof(cube_front) / sizeof(cube_front[0]));
+    vertices[3].assign(cube_back, cube_back + sizeof(cube_back) / sizeof(cube_back[0]));
+    vertices[4].assign(cube_left, cube_left + sizeof(cube_left) / sizeof(cube_left[0]));
+    vertices[5].assign(cube_right, cube_right + sizeof(cube_right) / sizeof(cube_right[0]));
+    vertices[6].assign(cube_top, cube_top + sizeof(cube_top) / sizeof(cube_top[0]));
+    vertices[7].assign(cube_bottom, cube_bottom + sizeof(cube_bottom) / sizeof(cube_bottom[0]));
 
 
     // upload the model to the GPU (explanations omitted for brevity)
@@ -13296,8 +13457,15 @@ bool setup()
         return false;
 
     // load our texture
-    texture[0] = gdevLoadTexture("BakedTexture.png", GL_REPEAT, true, true); 
+    texture[0] = gdevLoadTexture("goldcoin.jpg", GL_REPEAT, true, true); // https://www.freepik.com/free-photo/wood-close-up_969753.htm#fromView=keyword&page=1&position=35&uuid=e18b3cb0-8a52-497b-a8ea-bf73ce8d8fa9&query=Gold+texture
     texture[1] = gdevLoadTexture("wood_texture.jpg", GL_REPEAT, true, true); // https://www.hiclipart.com/free-transparent-background-png-clipart-labui
+    
+    // Load brick texture for all 6 cube faces
+    GLuint brick_texture = gdevLoadTexture("brickwalltexture.jpg", GL_REPEAT, true, true);
+    for (int i = 2; i < NUM_MODELS; i++) {
+        texture[i] = brick_texture;
+    } // https://www.freepik.com/free-photo/brick-wall-background-texture_34862131.htm#fromView=keyword&page=1&position=5&uuid=e7c70f0f-9578-48b7-9546-1bd42e57d650&query=Dungeon+wall+pattern
+    
     for (GLuint t: texture) {
         if (! t)
             return false;
@@ -13325,75 +13493,151 @@ void render()
     // find the elapsed time since the last frame
     double currentTime = glfwGetTime();
     double elapsedTime = (currentTime - previousTime);
+    float camSpeed = 5.0f; // units per second
+    float moveSpeed = elapsedTime * camSpeed;
+    float turnSpeed = elapsedTime * (camSpeed/2);
     previousTime = currentTime;
 
-    // handle key events
-    if (glfwGetKey(pWindow, GLFW_KEY_D) == GLFW_PRESS)
-        x += elapsedTime;
-    if (glfwGetKey(pWindow, GLFW_KEY_A) == GLFW_PRESS)
-        x -= elapsedTime;
-    if (glfwGetKey(pWindow, GLFW_KEY_W) == GLFW_PRESS)
-        y += elapsedTime;
-    if (glfwGetKey(pWindow, GLFW_KEY_S) == GLFW_PRESS)
-        y -= elapsedTime;
-    if (glfwGetKey(pWindow, GLFW_KEY_LEFT) == GLFW_PRESS)
-        rotation += elapsedTime;
-    if (glfwGetKey(pWindow, GLFW_KEY_RIGHT) == GLFW_PRESS)
-        rotation -= elapsedTime;
-    if (glfwGetKey(pWindow, GLFW_KEY_UP) == GLFW_PRESS)
-        scaling += elapsedTime;
-    if (glfwGetKey(pWindow, GLFW_KEY_DOWN) == GLFW_PRESS)
-        scaling -= elapsedTime;
-    if (scaling < 0.1f)
-        scaling = 0.1f;  // don't let the object scale all the way down to zero or negative
+    // Update animation - move coin along the path
+    coinPathTime += elapsedTime / coinPathDuration;
+    if (coinPathTime >= 1.0f) {
+        coinPathTime -= 1.0f;
+        coinPathSegment = (coinPathSegment + 1) % 3;  // cycle through segments
+    }
+    coinPos = getCoinPositionOnPath(coinPathTime, coinPathSegment);
 
-    // clear the whole frame
+    // Update animation - move chest along the path independently
+    chestPathTime += elapsedTime / chestPathDuration;
+    if (chestPathTime >= 1.0f) {
+        chestPathTime -= 1.0f;
+        chestPathSegment = (chestPathSegment + 1) % 3;  // cycle through segments
+    }
+    chestPos = getChestPositionOnPath(chestPathTime, chestPathSegment);
+
+    // Camera movement controls (WASD) - relative to camera forward direction
+    // Calculate forward and right vectors from current yaw and pitch
+    glm::vec3 cameraForward = glm::normalize(glm::vec3(
+        sin(yaw),
+        0.0f,  // don't move up/down based on pitch
+        -cos(yaw)
+    ));
+    glm::vec3 cameraRight = glm::normalize(glm::cross(cameraForward, glm::vec3(0.0f, 1.0f, 0.0f)));
+    
+    // Apply movement based on camera direction
+    if (glfwGetKey(pWindow, GLFW_KEY_W) == GLFW_PRESS) {
+        x += cameraForward.x * moveSpeed;  // forward
+        z += cameraForward.z * moveSpeed;
+    }
+    if (glfwGetKey(pWindow, GLFW_KEY_S) == GLFW_PRESS) {
+        x -= cameraForward.x * moveSpeed;  // backward
+        z -= cameraForward.z * moveSpeed;
+    }
+    if (glfwGetKey(pWindow, GLFW_KEY_A) == GLFW_PRESS) {
+        x -= cameraRight.x * moveSpeed;  // step left
+        z -= cameraRight.z * moveSpeed;
+    }
+    if (glfwGetKey(pWindow, GLFW_KEY_D) == GLFW_PRESS) {
+        x += cameraRight.x * moveSpeed;  // step right
+        z += cameraRight.z * moveSpeed;
+    }
+    if (glfwGetKey(pWindow, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS) {
+        x += cameraRight.x * moveSpeed;  // step up
+        z += cameraRight.z * moveSpeed;
+    }
+    if (glfwGetKey(pWindow, GLFW_KEY_LEFT_CONTROL) == GLFW_PRESS) {
+        x += cameraRight.x * moveSpeed;  // step down
+        z += cameraRight.z * moveSpeed;
+    }
+
+    float cameraBoundX = 28.0f;
+    float cameraBoundZ = 17.0f;
+    if (x > cameraBoundX) x = cameraBoundX;
+    if (x < -cameraBoundX) x = -cameraBoundX;
+    if (z > cameraBoundZ) z = cameraBoundZ;
+    if (z < -cameraBoundZ) z = -cameraBoundZ;
+
+    if (glfwGetKey(pWindow, GLFW_KEY_LEFT) == GLFW_PRESS)
+        yaw -= turnSpeed; // turn left
+    if (glfwGetKey(pWindow, GLFW_KEY_RIGHT) == GLFW_PRESS)
+        yaw += turnSpeed; // turn right
+    if (glfwGetKey(pWindow, GLFW_KEY_UP) == GLFW_PRESS)
+        pitch += turnSpeed; // look up
+    if (glfwGetKey(pWindow, GLFW_KEY_DOWN) == GLFW_PRESS)
+        pitch -= turnSpeed; // look down
+    // limits for camera pitch
+    if (pitch > 1.5f)
+        pitch = 1.5f;
+    if (pitch < -1.5f)
+        pitch = -1.5f;
+
     glClearColor(0.0f, 0.3f, 0.3f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-    // using our shader program...
     glUseProgram(shader);
 
     // ... set up the projection matrix...
     glm::mat4 projectionTransform;
-    projectionTransform = glm::perspective(glm::radians(45.0f),                   // fov
-                                           (float) WINDOW_WIDTH / WINDOW_HEIGHT,  // aspect ratio
-                                           0.1f,                                  // near plane
-                                           100.0f);                               // far plane
+    projectionTransform = glm::perspective(glm::radians(45.0f),
+                                           (float) WINDOW_WIDTH / WINDOW_HEIGHT,
+                                           0.1f, 100.0f);
     glUniformMatrix4fv(glGetUniformLocation(shader, "projectionTransform"),
                        1, GL_FALSE, glm::value_ptr(projectionTransform));
 
-    // ... set up the view matrix...
     glm::mat4 viewTransform;
-    viewTransform = glm::lookAt(glm::vec3(0.0f, 0.0f, 3.0f),   // eye position
-                                glm::vec3(0.0f, 0.0f, 0.0f),   // center position
-                                glm::vec3(0.0f, 1.0f, 0.0f));  // up vector
+    
+    // Calculate look direction from yaw and pitch
+    glm::vec3 lookDirection = glm::vec3(
+        sin(yaw) * cos(pitch),
+        sin(pitch),
+        -cos(yaw) * cos(pitch)
+    );
+    
+    viewTransform = glm::lookAt(
+        glm::vec3(x, y, z),
+        glm::vec3(x, y, z) + lookDirection,
+        glm::vec3(0.0f, 1.0f, 0.0f)
+    );
     glUniformMatrix4fv(glGetUniformLocation(shader, "viewTransform"),
                        1, GL_FALSE, glm::value_ptr(viewTransform));
 
-    // ... set up the model matrix...
-    glm::mat4 modelTransform = glm::mat4(1.0f);  // set to identity first
-    modelTransform = glm::translate(modelTransform, glm::vec3(x, y, 0.0f));               // translate x and y
-    modelTransform = glm::rotate(modelTransform, rotation, glm::vec3(0.0f, 0.0f, 1.0f));  // rotate around z
-    modelTransform = glm::scale(modelTransform, glm::vec3(scaling, scaling, 1.0f));       // scale x and y
+    // Draw coin at its animated position
+    glm::vec3 nextPointCoin = getNextWaypoint(coinPathSegment);
+    glm::mat4 coinRotation = getLookAtRotation(coinPos, nextPointCoin);
+    float coinBob = sin(currentTime * 3.0f) * 1.50f; // uses vertical bobbing to emulate floating movement
+    glm::mat4 modelTransform = glm::translate(glm::mat4(1.0f), coinPos + glm::vec3(0.0f, coinBob, 0.0f));
+    modelTransform = modelTransform * coinRotation;
     glUniformMatrix4fv(glGetUniformLocation(shader, "modelTransform"),
                        1, GL_FALSE, glm::value_ptr(modelTransform));
-
-    // ... set the active texture...
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, texture[0]);
-
-    // ... then draw our triangles
     glBindVertexArray(vao[0]);
     glDrawArrays(GL_TRIANGLES, 0, vertices[0].size() / (8));
 
-    // ... set the active texture...
+    // Draw chest at its animated position
+    glm::vec3 nextPointChest = getNextWaypoint(chestPathSegment);
+    glm::mat4 chestRotation = getLookAtRotation(chestPos, nextPointChest);
+    chestRotation = chestRotation * glm::rotate(glm::mat4(1.0f), glm::radians(180.0f), glm::vec3(0.0f, 1.0f, 0.0f));
+    float chestBreath = 1.0f + sin(currentTime * 4.0f) * 0.1f; // uses scaling to make the chest look like it's bounding after the coin
+    modelTransform = glm::translate(glm::mat4(1.0f), chestPos);
+    modelTransform = modelTransform * chestRotation;
+    modelTransform = modelTransform * glm::scale(glm::mat4(1.0f), glm::vec3(chestBreath, chestBreath, chestBreath));
+    glUniformMatrix4fv(glGetUniformLocation(shader, "modelTransform"),
+                       1, GL_FALSE, glm::value_ptr(modelTransform));
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, texture[1]);
-
-    // ... then draw our triangles
     glBindVertexArray(vao[1]);
     glDrawArrays(GL_TRIANGLES, 0, vertices[1].size() / (8));
+
+    // Draw the 6 cube faces (stationary, identity transform)
+    modelTransform = glm::mat4(1.0f);
+    glUniformMatrix4fv(glGetUniformLocation(shader, "modelTransform"),
+                       1, GL_FALSE, glm::value_ptr(modelTransform));
+    for (int i = 2; i < NUM_MODELS; i++) {
+        glActiveTexture(GL_TEXTURE0);
+        glBindTexture(GL_TEXTURE_2D, texture[i]);
+        glBindVertexArray(vao[i]);
+        glDrawArrays(GL_TRIANGLES, 0, vertices[i].size() / (8));
+    }
 }
 
 /*****************************************************************************/
